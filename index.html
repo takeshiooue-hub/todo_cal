@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>備忘録TODO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="header">
+      <div>
+        <p class="eyebrow">MY NOTES</p>
+        <h1>備忘録</h1>
+      </div>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="テーマ切り替え">◐</button>
+    </header>
+
+    <section class="composer" aria-label="新しい備忘録を追加">
+      <input id="todoInput" type="text" maxlength="200" placeholder="何を忘れないようにしますか？" autocomplete="off">
+      <button id="addButton" type="button">追加</button>
+    </section>
+
+    <section class="filters" aria-label="絞り込み">
+      <button class="filter active" type="button" data-filter="all">すべて <span id="allCount">0</span></button>
+      <button class="filter" type="button" data-filter="active">未完了 <span id="activeCount">0</span></button>
+      <button class="filter" type="button" data-filter="done">完了 <span id="doneCount">0</span></button>
+    </section>
+
+    <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+
+    <footer class="footer">
+      <p id="statusText">0件の備忘録</p>
+      <button id="clearCompleted" type="button">完了済みを削除</button>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

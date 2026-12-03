@@ -1,0 +1,219 @@
+:root {
+  --bg: #f4f1ea;
+  --paper: #fffdf8;
+  --ink: #252820;
+  --muted: #77786f;
+  --line: #dedbd1;
+  --accent: #667c52;
+  --accent-soft: #edf1e7;
+  --danger: #a45b4d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,255,255,.9), transparent 28rem),
+    var(--bg);
+}
+
+body.dark {
+  --bg: #20231f;
+  --paper: #292d27;
+  --ink: #f0eee6;
+  --muted: #b3b5aa;
+  --line: #464b43;
+  --accent: #a4b78d;
+  --accent-soft: #354031;
+  --danger: #d48c7c;
+}
+
+.app-shell {
+  width: min(680px, calc(100% - 32px));
+  margin: 48px auto;
+}
+
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Yu Mincho", serif;
+  font-size: clamp(38px, 8vw, 58px);
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(50, 45, 35, .06);
+}
+
+.composer input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 10px 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.composer input::placeholder { color: var(--muted); }
+
+.composer button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+  margin: 20px 0 10px;
+}
+
+.filter {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.filter span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--line);
+  font-size: 11px;
+}
+
+.filter.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 4px;
+}
+
+.check {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.todo-text {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.todo-item.done .todo-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.delete-button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 19px;
+  opacity: 0;
+  transition: opacity .15s, color .15s;
+}
+
+.todo-item:hover .delete-button,
+.delete-button:focus { opacity: 1; }
+.delete-button:hover { color: var(--danger); }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.footer button:hover { color: var(--danger); }
+
+.empty {
+  padding: 54px 12px;
+  text-align: center;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 520px) {
+  .app-shell { margin: 28px auto; width: min(680px, calc(100% - 24px)); }
+  .composer { grid-template-columns: 1fr 64px; }
+  .composer button { padding-inline: 8px; }
+  .filters { overflow-x: auto; }
+  .filter { white-space: nowrap; }
+  .delete-button { opacity: 1; }
+}
